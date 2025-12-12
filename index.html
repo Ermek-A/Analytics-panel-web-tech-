@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salary Insights Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <span class="logo">SI</span>
+          <div>
+            <h1>Salary Insights</h1>
+            <p>Personal finance control</p>
+          </div>
+        </div>
+        <nav class="sidebar__nav">
+          <button class="nav-btn active">Overview</button>
+        </nav>
+        <div class="sidebar__footer">
+          <p>Updated: <span id="lastUpdated"></span></p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="content__header">
+          <div>
+            <h2>Monthly Salary Tracker</h2>
+            <p>
+              Log each month's income, visualize progress, and spot trends against
+              your yearly goals.
+            </p>
+          </div>
+          <div class="filters">
+            <label>
+              Year
+              <select id="yearFilter"></select>
+            </label>
+          </div>
+        </header>
+
+        <section class="panel input-panel">
+          <div class="panel__header">
+            <div>
+              <h3>Add salary entry</h3>
+              <p>Securely stored in your browser — no accounts needed.</p>
+            </div>
+          </div>
+          <form id="entryForm" class="entry-form">
+            <label>
+              Month
+              <input type="month" id="monthInput" required />
+            </label>
+            <label>
+              Net salary (USD)
+              <input
+                type="number"
+                id="amountInput"
+                min="0"
+                step="50"
+                placeholder="3200"
+                required
+              />
+            </label>
+            <label>
+              Notes
+              <input
+                type="text"
+                id="notesInput"
+                maxlength="60"
+                placeholder="Annual bonus, promotion, etc."
+              />
+            </label>
+            <button type="submit" class="primary-btn">Add entry</button>
+          </form>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <section class="grid-2">
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <h3>Monthly salary trend</h3>
+                <p>Track how income evolves across the selected year.</p>
+              </div>
+              <button class="ghost-btn" id="downloadCsv">Download CSV</button>
+            </div>
+            <canvas id="incomeChart" height="120"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <h3>Quarterly totals</h3>
+                <p>Spot which quarter contributes most to annual income.</p>
+              </div>
+            </div>
+            <canvas id="quarterChart" height="120"></canvas>
+          </article>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel__header">
+            <div>
+              <h3>Salary journal</h3>
+              <p>Every entry organized by month with quick deltas.</p>
+            </div>
+            <div class="table-actions">
+              <input
+                type="search"
+                id="journalSearch"
+                placeholder="Search month or note..."
+              />
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Salary</th>
+                  <th>Δ vs prev.</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="salaryTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
